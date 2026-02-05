@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Betu - The Birthday Queen (With Actual Photos!)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        :root {
+            --primary: #ff6b8b;
+            --secondary: #8a6bff;
+            --accent: #6bc5ff;
+            --warning: #ffb347;
+            --light: #fff9fb;
+            --dark: #333344;
+            --success: #4CAF50;
+            --roast: #ff8e6b;
+            --pastel-pink: #ffd6e0;
+            --pastel-blue: #d6e4ff;
+            --pastel-purple: #e6d6ff;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            --radius: 20px;
+            --comic: 'Comic Neue', cursive;
+        }
+
+        .dark-mode {
+            --light: #333344;
+            --dark: #fff9fb;
+            --pastel-pink: #4a2a33;
+            --pastel-blue: #2a334a;
+            --pastel-purple: #3a2a4a;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-blue));
+            color: var(--dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            margin: 40px auto;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            max-width: 1000px;
+        }
+
+        .roast-section {
+            background: rgba(255, 142, 107, 0.15);
+            border: 2px dashed var(--roast);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            color: var(--primary);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            font-size: 2.2rem;
+            color: var(--accent);
+        }
+
+        .roast-title {
+            color: var(--roast);
+            font-family: var(--comic);
+            position: relative;
+        }
+
+        .roast-title::after {
+            content: "🔥";
+            position: absolute;
+            right: -40px;
+            top: -5px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .roast-text {
+            font-family: var(--comic);
+            font-size: 1.2rem;
+            color: var(--dark);
+            background: rgba(255, 255, 255, 0.3);
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 5px solid var(--roast);
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            margin: 10px;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .roast-btn {
+            background: linear-gradient(to right, var(--roast), #ff6b6b);
+            font-family: var(--comic);
+            font-weight: 700;
+        }
+
+        .roast-btn:hover {
+            animation: shake 0.5s;
+        }
+
+        /* Header & Controls */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .birthday-count {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            z-index: 10;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .icon-btn:hover {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        /* Photo Upload Section */
+        .photo-upload-section {
+            text-align: center;
+            background: rgba(107, 197, 255, 0.15);
+            border: 2px dashed var(--accent);
+        }
+
+        .upload-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .upload-area {
+            border: 3px dashed var(--accent);
+            border-radius: var(--radius);
+            padding: 40px 20px;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .upload-area i {
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .upload-area p {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-label {
+            display: inline-block;
+            background: linear-gradient(to right, var(--accent), var(--secondary));
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .file-label:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .uploaded-photos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .photo-thumbnail {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid white;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .photo-thumbnail:hover {
+            transform: scale(1.1);
+            border-color: var(--primary);
+            z-index: 10;
+        }
+
+        .photo-preview {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .photo-preview.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .preview-image {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+        }
+
+        .close-preview {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 30px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "🎂";
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* Roast Counter */
+        .roast-counter {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .roast-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: var(--radius);
+            min-width: 150px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--roast);
+        }
+
+        .roast-box h4 {
+            font-family: var(--comic);
+            color: var(--roast);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .roast-box .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* Photo Slideshow with Real Photos */
+        .slideshow-container {
+            max-width: 700px;
+            height: 400px;
+            margin: 0 auto 30px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            border: 5px solid var(--pastel-purple);
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1s ease;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-roast {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            width: 100%;
+            text-align: center;
+            font-family: var(--comic);
+            font-size: 1.2rem;
+            border-top: 3px solid var(--roast);
+        }
+
+        .slide-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .indicator {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .indicator.active {
+            background-color: var(--primary);
+            transform: scale(1.3);
+        }
+
+        /* Love Meter with Roasts */
+        .love-meter-container {
+            text-align: center;
+            position: relative;
+        }
+
+        .love-meter {
+            width: 90%;
+            max-width: 500px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            margin: 30px auto;
+            overflow: hidden;
+            position: relative;
+            border: 3px solid var(--pastel-purple);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .love-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(to right, #ff6b8b, #ff8e6b, #ff6b8b);
+            border-radius: 50px;
+            transition: width 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .love-value {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--dark);
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 5px 15px;
+            border-radius: 30px;
+        }
+
+        .roast-meter {
+            display: flex;
+            justify-content: space-between;
+            max-width: 500px;
+            margin: 0 auto;
+            font-family: var(--comic);
+            font-size: 0.9rem;
+            color: var(--roast);
+        }
+
+        /* Disha's Quirks Section */
+        .quirks-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .quirk-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quirk-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--roast);
+        }
+
+        .quirk-card::before {
+            content: "💖";
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.1;
+            top: 10px;
+            right: 10px;
+        }
+
+        .quirk-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .quirk-card h4 {
+            font-family: var(--comic);
+            color: var(--roast);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        /* Photo Gallery Section */
+        .gallery-section {
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px;
+            font-family: var(--comic);
+            font-size: 0.9rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Mini Game */
+        .game-container {
+            text-align: center;
+        }
+
+        .game-area {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius);
+            margin: 20px auto;
+            overflow: hidden;
+            position: relative;
+            border: 3px solid var(--pastel-blue);
+        }
+
+        .game-character {
+            width: 40px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--accent), #4a9eff);
+            position: absolute;
+            bottom: 0;
+            left: 50px;
+            border-radius: 10px 10px 0 0;
+            transition: bottom 0.2s;
+            z-index: 2;
+        }
+
+        .obstacle {
+            width: 30px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--primary), #ff4757);
+            position: absolute;
+            bottom: 0;
+            right: -30px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .game-info {
+            display: flex;
+            justify-content: space-around;
+            max-width: 600px;
+            margin: 20px auto;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Surprise Gift */
+        .gift-container {
+            text-align: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.8s;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .gift-box.opened {
+            transform: rotateY(180deg) scale(1.1);
+        }
+
+        .gift-box .front, .gift-box .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: var(--radius);
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: var(--shadow);
+        }
+
+        .gift-box .front {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .gift-box .back {
+            background: linear-gradient(135deg, var(--success), var(--accent));
+            color: white;
+            transform: rotateY(180deg);
+            padding: 20px;
+            font-size: 1.8rem;
+            flex-direction: column;
+        }
+
+        .hidden-message {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+            border-radius: var(--radius);
+            font-size: 1.3rem;
+            line-height: 1.8;
+            border-left: 5px solid var(--primary);
+        }
+
+        .hidden-message.show {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+
+        /* Proposal Section */
+        .proposal-container {
+            text-align: center;
+        }
+
+        .proposal-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            position: relative;
+            min-height: 150px;
+        }
+
+        .proposal-btn {
+            min-width: 180px;
+            font-size: 1.8rem;
+            padding: 25px 50px;
+            position: relative;
+            transition: all 0.3s;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .yes-btn {
+            background: linear-gradient(to right, var(--success), #2ecc71);
+        }
+
+        .no-btn {
+            background: linear-gradient(to right, #ff4757, #ff3838);
+            position: absolute;
+        }
+
+        /* Final Message */
+        .final-message {
+            text-align: center;
+            padding: 50px 30px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+        }
+
+        .heartfelt-note {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius);
+            position: relative;
+            border: 2px solid rgba(255, 107, 139, 0.3);
+        }
+
+        .heartfelt-note::before {
+            content: "💌";
+            position: absolute;
+            font-size: 3rem;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--pastel-pink);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--primary);
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        .music-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        /* Fireworks */
+        .firework {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--dark);
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2.2rem; }
+            h3 { font-size: 1.8rem; }
+            section { padding: 30px 20px; }
+            .slideshow-container { height: 300px; }
+            .game-area { height: 250px; }
+            .proposal-buttons { flex-direction: column; align-items: center; }
+            .no-btn { position: relative; margin-top: 20px; }
+            .hero { padding: 40px 20px; }
+            .birthday-count { display: none; }
+            .roast-counter { flex-direction: column; }
+            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            .btn { padding: 12px 24px; font-size: 1rem; }
+            .slideshow-container { height: 220px; }
+            .gift-box { width: 150px; height: 150px; }
+            .music-player { bottom: 10px; right: 10px; }
+            .proposal-btn { min-width: 140px; font-size: 1.5rem; padding: 20px 30px; }
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes jump {
+            0% { bottom: 0; }
+            50% { bottom: 100px; }
+            100% { bottom: 0; }
+        }
+
+        @keyframes slide {
+            from { right: -30px; }
+            to { right: 100%; }
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .jump {
+            animation: jump 0.5s ease;
+        }
+
+        .slide {
+            animation: slide 2s linear infinite;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-443.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Photo Preview Modal -->
+    <div class="photo-preview" id="photoPreview">
+        <button class="close-preview" id="closePreview">
+            <i class="fas fa-times"></i>
+        </button>
+        <img class="preview-image" id="previewImage" src="" alt="Disha's Photo">
+    </div>
+
+    <!-- Header with Controls -->
+    <header>
+        <div class="logo">
+            <h2>Disha's Epic Birthday</h2>
+        </div>
+        <div class="birthday-count">
+            <span id="ageCounter">24st</span> Birthday! 🎉
+        </div>
+        <div class="controls">
+            <button class="icon-btn" id="darkModeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="icon-btn" id="fireworksBtn">
+                <i class="fas fa-fire"></i>
+            </button>
+            <button class="icon-btn roast-btn" id="roastBtn">
+                <i class="fas fa-pepper-hot"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Photo Upload Section -->
+    <section class="photo-upload-section">
+        <h2>Add Disha's Photos! 📸</h2>
+        <p>Upload your favorite pictures of Disha to make this birthday page truly special!</p>
+        
+        <div class="upload-container">
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Drag & drop photos here</p>
+                <p>or</p>
+                <label for="photoUpload" class="file-label">
+                    <i class="fas fa-folder-open"></i> Browse Photos
+                </label>
+                <input type="file" id="photoUpload" class="file-input" accept="image/*" multiple>
+                <p style="font-size: 0.9rem; margin-top: 15px; color: #666;">Supported: JPG, PNG, GIF (Max 10MB each)</p>
+            </div>
+            
+            <div class="uploaded-photos" id="uploadedPhotos">
+                <!-- Uploaded thumbnails will appear here -->
+                <p style="text-align: center; width: 100%; padding: 20px; color: #666;">
+                    No photos uploaded yet. Upload some to see them here!
+                </p>
+            </div>
+            
+            <button class="btn" id="useUploadedPhotos">
+                <i class="fas fa-images"></i> Use These Photos in Slideshow
+            </button>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Happy Birthday Dikara!</h1>
+            <p>Another year older, another year wiser... or at least another year better at taking selfies and stealing my heart! 😉</p>
+            
+            <div class="roast-counter">
+                <div class="roast-box">
+                    <h4>Years of Awesomeness</h4>
+                    <div class="number" id="ageNumber">24</div>
+                </div>
+                <div class="roast-box">
+                    <h4>Selfies This Year</h4>
+                    <div class="number">11,247</div>
+                </div>
+                <div class="roast-box">
+                    <h4>My Heart Stolen</h4>
+                    <div class="number">365</div>
+                </div>
+            </div>
+            
+            <div class="hero-buttons">
+                <button class="btn" id="playMusicBtn">
+                    <i class="fas fa-music"></i> Play Birthday Music
+                </button>
+                <button class="btn roast-btn" id="heroFireworksBtn">
+                    <i class="fas fa-fire"></i> Roast & Fireworks
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Slideshow with Real Photos -->
+    <section>
+        <h2>Disha's Photo Gallery</h2>
+        <p>Check out these amazing pictures of the birthday girl! (Upload your own above)</p>
+        
+        <div class="slideshow-container">
+            <!-- Default slides will be replaced with uploaded photos -->
+            <div class="slide active" id="slide1" style="background-image: url('photos/betu\ 1\ \(6\).jpeg');">
+                <div class="slide-roast">"The 'I woke up like this' face (after 2 hours of preparation)"</div>
+            </div>
+            <div class="slide" id="slide2" style="background-image: url('photos/betu\ 1\ \(8\).jpeg');">
+                <div class="slide-roast">"When someone says pizza but you're 'on a diet'"</div>
+            </div>
+            <div class="slide" id="slide3" style="background-image: url('photos/betu\ 1\ \(10\).jpeg');">
+                <div class="slide-roast">"Trying to take the perfect selfie for Instagram"</div>
+            </div>
+            <div class="slide" id="slide4" style="background-image: url('photos/betu\ 1\ \(5\).jpeg');">
+                <div class="slide-roast">"When you realize it's your birthday and you get ALL the attention"</div>
+            </div>
+        </div>
+        <div class="slide-indicators">
+            <div class="indicator active" data-slide="0"></div>
+            <div class="indicator" data-slide="1"></div>
+            <div class="indicator" data-slide="2"></div>
+            <div class="indicator" data-slide="3"></div>
+        </div>
+        <p class="roast-text">These photos are proof that you're photogenic even when you're being your wonderfully extra self!</p>
+    </section>
+
+    <!-- Photo Gallery Grid -->
+    <section class="gallery-section">
+        <h2>More Disha Moments</h2>
+        <p>A collection of beautiful, funny, and memorable moments with the birthday queen!</p>
+        
+        <div class="gallery-grid" id="photoGallery">
+            <!-- Gallery items will be populated with uploaded photos -->
+            <div class="gallery-item">
+                <img src="photos/betu 1 (2).jpeg" alt="Disha smiling" class="gallery-image">
+                <div class="gallery-caption">That smile that lights up my world ☀️</div>
+            </div>
+            <div class="gallery-item">
+                <img src="photos/betu 1 (9).jpeg" alt="Disha laughing" class="gallery-image">
+                <div class="gallery-caption">When you tell a joke that's actually funny 😂</div>
+            </div>
+            <div class="gallery-item">
+                <img src="photos/betu 1 (7).jpeg" alt="Disha thinking" class="gallery-image">
+                <div class="gallery-caption">Trying to decide what to eat (it's always pizza) 🍕</div>
+            </div>
+            <div class="gallery-item">
+                <img src="photos/betu 1 (1).jpeg" alt="Disha happy" class="gallery-image">
+                <div class="gallery-caption">Pure happiness on your special day! 🎉</div>
+            </div>
+        </div>
+        
+        <p class="roast-text">Each picture tells a story... usually about how you stole my fries or took 100 selfies! 📸</p>
+    </section>
+
+    <!-- Rest of the page remains the same as before -->
+    <!-- Love Meter Section -->
+    <section class="love-meter-container">
+        <h2>Disha's Love Meter (With Reality Check)</h2>
+        <p>How much do I love you vs. How much you annoy me (just kidding... mostly)</p>
+        
+        <div class="love-meter">
+            <div class="love-fill" id="loveFill" style="width: 100%;">LOVE</div>
+            <div class="love-value" id="loveValue">100%</div>
+        </div>
+        
+        <div class="roast-meter">
+            <span>Love</span>
+            <span>Annoyance</span>
+        </div>
+        
+        <button class="btn roast-btn" id="increaseLoveBtn">
+            <i class="fas fa-heart"></i> Increase Love (Decrease Annoyance)
+        </button>
+        
+        <div id="roastMessage" class="roast-text" style="display:none; margin-top:20px;">
+            Wow, you actually increased it! Does this mean you'll stop stealing my fries?
+        </div>
+    </section>
+
+    <!-- Mini Game -->
+    <section class="game-container">
+        <h2 class="roast-title">Disha's Quirk Dodger Game</h2>
+        <p>Help me survive a day with Disha! Dodge the selfies, stolen hoodies, and endless TikTok dances!</p>
+        
+        <div class="game-area" id="gameArea">
+            <div class="game-character" id="character"></div>
+        </div>
+        
+        <div class="game-info">
+            <div>Survival Time: <span id="score">0</span>s</div>
+            <div>High Score: <span id="highScore">0</span>s</div>
+            <div>Lives: <span id="lives">1000</span> ❤️</div>
+        </div>
+        
+        <button class="btn" id="startGameBtn">Start Vansh Surviving</button>
+        <button class="btn roast-btn" id="jumpBtn">JUMP! (Spacebar)</button>
+        
+        <p class="roast-text" style="margin-top:20px;">
+            Pro Tip: The pink obstacles are Disha stealing your food, the purple ones are her taking 100 selfies!
+        </p>
+    </section>
+
+    <!-- Surprise Gift -->
+    <section class="gift-container">
+        <h2>The "I Promise I'm Nice Sometimes" Gift</h2>
+        <p>Okay, enough roasting. Click the gift for something sweet (unlike your coffee order which is basically liquid sugar).</p>
+        
+        <div class="gift-box" id="giftBox">
+            <div class="front">
+                <i class="fas fa-gift"></i>
+            </div>
+            <div class="back">
+                <i class="fas fa-heart"></i>
+                <div style="font-size:1rem; margin-top:10px;">For Disha</div>
+            </div>
+        </div>
+        
+        <div class="hidden-message" id="hiddenMessage">
+            <p>My dearest Disha,</p>
+            <p>All jokes aside, you are the most incredible person I know. Yes, you take forever to get ready, steal all my thinking, and have a phone addiction that rivals a teenager's... but you also have the kindest heart, the most beautiful smile, and the ability to make every day feel like an adventure.</p>
+            <p>You're my favorite weirdo, my partner in crime, and the reason I smile every single day. I wouldn't change a single thing about you (except maybe how long you take in the shooping).</p>
+            <p>Happy Birthday to the girl who stole my everthing, my heart, and probably my surname right after reading this.</p>
+            <p>Love you more than you love Instagram filters,</p>
+            <p style="font-family:'Dancing Script'; font-size:1.5rem; margin-top:20px;">Your (slightly roasted) admirer 💖</p>
+        </div>
+    </section>
+
+    <!-- Proposal Section -->
+    <section class="proposal-container roast-section">
+        <h2>The Ultimate Question</h2>
+        <p>Disha, after all this roasting... there's one serious question I have to ask:</p>
+        <p class="roast-text">Will you continue to put up with my terrible jokes and let me steal you back from snapchat for the rest of our lives?</p>
+        
+        <div class="proposal-buttons">
+            <button class="btn proposal-btn yes-btn" id="yesBtn">
+                YES! (But you still can't have my surname) 💖
+            </button>
+            <button class="btn proposal-btn no-btn" id="noBtn">
+                No way! (Try again)
+            </button>
+        </div>
+        
+        <div id="proposalResponse"></div>
+    </section>
+
+    <!-- Final Message -->
+    <section class="final-message">
+        <h2>For Real Though...</h2>
+        <div class="heartfelt-note">
+            <p>Disha, my love, my beautiful pain in the butt,</p>
+            <p>Today isn't just about teasing you (though that's definitely a bonus). It's about celebrating the amazing, hilarious, kind-hearted, stubborn, wonderful person you are.</p>
+            <p>You make every day brighter with your smile, every challenge easier with your support, and every moment more memorable with your presence.</p>
+            <p>Thank you for being you - for the endless selfies, the stolen my everthing, the terrible dance moves, and the beautiful heart that comes with it all.</p>
+            <p>May this birthday be as incredible as you are (and may you finally learn to share fries).</p>
+            <p>Happy Birthday, my luv betu. Here's to many more years of laughter, love, and me pretending to understand why you need 10 nearly identical shades of red lipstick.</p>
+            <p style="font-family:'Dancing Script'; font-size:2rem; margin-top:30px;">Forever yours, even when you're being extra 💕</p>
+        </div>
+        
+        <button class="btn pulse" id="startPartyBtn" style="font-size:1.3rem; padding:20px 40px;">
+            <i class="fas fa-party-horn"></i> START THE BIRTHDAY PARTY!
+        </button>
+    </section>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <button class="music-btn" id="musicToggle">
+            <i class="fas fa-volume-mute"></i>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with <i class="fas fa-heart" style="color: #ff6b8b;"></i> and <i class="fas fa-pepper-hot" style="color: #ff8e6b;"></i> for Disha's Birthday</p>
+        <p>© 2023 - A perfect blend of love and light roasting</p>
+        <p style="font-size:0.8rem; margin-top:10px;">Disclaimer: All roasts are 100% affectionate and 0% serious (maybe 10% serious)</p>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const fireworksBtn = document.getElementById('fireworksBtn');
+        const roastBtn = document.getElementById('roastBtn');
+        const heroFireworksBtn = document.getElementById('heroFireworksBtn');
+        const playMusicBtn = document.getElementById('playMusicBtn');
+        const increaseLoveBtn = document.getElementById('increaseLoveBtn');
+        const startGameBtn = document.getElementById('startGameBtn');
+        const jumpBtn = document.getElementById('jumpBtn');
+        const giftBox = document.getElementById('giftBox');
+        const hiddenMessage = document.getElementById('hiddenMessage');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const startPartyBtn = document.getElementById('startPartyBtn');
+        const musicToggle = document.getElementById('musicToggle');
+        const bgMusic = document.getElementById('bgMusic');
+        const uploadArea = document.getElementById('uploadArea');
+        const photoUpload = document.getElementById('photoUpload');
+        const uploadedPhotos = document.getElementById('uploadedPhotos');
+        const useUploadedPhotosBtn = document.getElementById('useUploadedPhotos');
+        const photoPreview = document.getElementById('photoPreview');
+        const closePreview = document.getElementById('closePreview');
+        const previewImage = document.getElementById('previewImage');
+        const photoGallery = document.getElementById('photoGallery');
+        
+        // Love meter elements
+        const loveFill = document.getElementById('loveFill');
+        const loveValue = document.getElementById('loveValue');
+        
+        // Game elements
+        const gameArea = document.getElementById('gameArea');
+        const character = document.getElementById('character');
+        const scoreElement = document.getElementById('score');
+        const highScoreElement = document.getElementById('highScore');
+        const livesElement = document.getElementById('lives');
+        
+        // Slideshow elements
+        const slides = document.querySelectorAll('.slide');
+        const indicators = document.querySelectorAll('.indicator');
+        
+        // Variables
+        let lovePercent = 100;
+        let isDarkMode = false;
+        let isMusicPlaying = false;
+        let gameStarted = false;
+        let score = 0;
+        let highScore = 0;
+        let lives = 3;
+        let slideIndex = 0;
+        let obstacles = [];
+        let gameInterval;
+        let obstacleInterval;
+        let isJumping = false;
+        let roastCount = 0;
+        let age = 24; // Disha's age - change as needed
+        
+        // Arrays to store uploaded photos
+        let uploadedPhotoUrls = [];
+        let uploadedPhotoFiles = [];
+        
+        // Roast messages
+        const roasts = [
+            "Disha when she says 'I'm not hungry' then eats half my meal",
+            "Disha taking 100 selfies to get one for Instagram",
+            "Disha explaining why she needs another nearly identical shade of lipstick",
+            "Disha's reaction when WiFi is slow",
+            "Disha 'just looking' at clothes then buying everything",
+            "Disha's Starbucks order that's basically a milkshake",
+            "Disha falling asleep during movies she picked",
+            "Disha's texting speed when there's drama",
+            "Disha's '5 minute' makeup that takes 50 minutes",
+            "Disha stealing all the blankets at night"
+        ];
+        
+        // Initialize the page
+        function init() {
+            // Set up event listeners
+            darkModeToggle.addEventListener('click', toggleDarkMode);
+            fireworksBtn.addEventListener('click', createFireworks);
+            roastBtn.addEventListener('click', randomRoast);
+            heroFireworksBtn.addEventListener('click', roastAndFireworks);
+            playMusicBtn.addEventListener('click', toggleMusic);
+            musicToggle.addEventListener('click', toggleMusic);
+            increaseLoveBtn.addEventListener('click', increaseLove);
+            startGameBtn.addEventListener('click', startGame);
+            jumpBtn.addEventListener('click', jumpCharacter);
+            giftBox.addEventListener('click', openGift);
+            yesBtn.addEventListener('click', handleYes);
+            noBtn.addEventListener('mouseover', moveNoButton);
+            noBtn.addEventListener('click', moveNoButton);
+            startPartyBtn.addEventListener('click', startParty);
+            
+            // Photo upload event listeners
+            uploadArea.addEventListener('click', () => photoUpload.click());
+            uploadArea.addEventListener('dragover', handleDragOver);
+            uploadArea.addEventListener('drop', handleDrop);
+            photoUpload.addEventListener('change', handleFileSelect);
+            useUploadedPhotosBtn.addEventListener('click', useUploadedPhotosInSlideshow);
+            closePreview.addEventListener('click', closePhotoPreview);
+            
+            // Set age
+            updateAgeCounter();
+            
+            // Game controls
+            document.addEventListener('keydown', function(e) {
+                if (e.code === 'Space' && gameStarted) {
+                    jumpCharacter();
+                    e.preventDefault();
+                }
+            });
+            
+            // Touch controls for mobile
+            gameArea.addEventListener('touchstart', function(e) {
+                if (gameStarted) {
+                    jumpCharacter();
+                }
+                e.preventDefault();
+            });
+            
+            // Initialize slideshow
+            startSlideshow();
+            
+            // Set initial high score from localStorage
+            const savedHighScore = localStorage.getItem('dishaBirthdayHighScore');
+            if (savedHighScore) {
+                highScore = parseInt(savedHighScore);
+                highScoreElement.textContent = highScore;
+            }
+            
+            // Load previously uploaded photos from localStorage
+            loadSavedPhotos();
+            
+            // Add some initial confetti
+            setTimeout(() => {
+                createConfetti(10);
+            }, 1000);
+        }
+        
+        // Update age counter with ordinal
+        function updateAgeCounter() {
+            const ageCounter = document.getElementById('ageCounter');
+            const ageNumber = document.getElementById('ageNumber');
+            
+            // Get ordinal (1st, 2nd, 3rd, etc.)
+            function getOrdinal(n) {
+                const s = ["th", "st", "nd", "rd"];
+                const v = n % 100;
+                return n + (s[(v - 20) % 10] || s[v] || s[0]);
+            }
+            
+            ageCounter.textContent = getOrdinal(age) + " Birthday! 🎉";
+            ageNumber.textContent = age;
+        }
+        
+        // Toggle dark mode
+        function toggleDarkMode() {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('dark-mode', isDarkMode);
+            darkModeToggle.innerHTML = isDarkMode ? 
+                '<i class="fas fa-sun"></i>' : 
+                '<i class="fas fa-moon"></i>';
+            
+            // Roast about dark mode
+            if (isDarkMode) {
+                showToast("Dark mode activated! Just like Disha's soul when she runs out of coffee ☕");
+            }
+        }
+        
+        // Toggle music
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicToggle.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                playMusicBtn.innerHTML = '<i class="fas fa-music"></i> Play Birthday Music';
+                showToast("Music paused! Unlike Disha's talking during movies 🎬");
+            } else {
+                bgMusic.play().catch(e => {
+                    console.log("Autoplay prevented, user interaction required");
+                    playMusicBtn.innerHTML = '<i class="fas fa-music"></i> Click to Play Music';
+                });
+                musicToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
+                playMusicBtn.innerHTML = '<i class="fas fa-music"></i> Pause Music';
+                showToast("Birthday music activated! Disha's favorite - after TikTok sounds of course 🎵");
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+        
+        // Create fireworks animation
+        function createFireworks(count = 30) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    createFirework();
+                }, i * 30);
+            }
+        }
+        
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.classList.add('firework');
+            
+            // Random position
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            
+            // Random color
+            const colors = ['#ff6b8b', '#8a6bff', '#6bc5ff', '#ff8e6b', '#6bff8e'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            firework.style.left = `${x}px`;
+            firework.style.top = `${y}px`;
+            firework.style.backgroundColor = color;
+            
+            document.body.appendChild(firework);
+            
+            // Animate the firework
+            const size = Math.random() * 10 + 5;
+            firework.style.width = `${size}px`;
+            firework.style.height = `${size}px`;
+            
+            // Explode effect
+            setTimeout(() => {
+                firework.style.transform = `scale(${Math.random() * 3 + 2})`;
+                firework.style.opacity = '0';
+            }, 50);
+            
+            // Remove after animation
+            setTimeout(() => {
+                firework.remove();
+            }, 1000);
+        }
+        
+        // Random roast function
+        function randomRoast() {
+            roastCount++;
+            const roast = roasts[Math.floor(Math.random() * roasts.length)];
+            showToast(`Roast #${roastCount}: ${roast}`, true);
+            
+            // Create some firework-like effects
+            createFireworks(5);
+        }
+        
+        // Roast and fireworks combo
+        function roastAndFireworks() {
+            randomRoast();
+            createFireworks(25);
+        }
+        
+        // Photo upload functions
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadArea.style.backgroundColor = 'rgba(107, 197, 255, 0.2)';
+            uploadArea.style.borderColor = 'var(--primary)';
+        }
+        
+        function handleDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            uploadArea.style.backgroundColor = '';
+            uploadArea.style.borderColor = '';
+            
+            const files = e.dataTransfer.files;
+            handleFiles(files);
+        }
+        
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            handleFiles(files);
+        }
+        
+        function handleFiles(files) {
+            // Clear existing message if this is the first upload
+            if (uploadedPhotos.querySelector('p')) {
+                uploadedPhotos.innerHTML = '';
+            }
+            
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                
+                // Check if file is an image
+                if (!file.type.match('image.*')) {
+                    showToast(`Skipped ${file.name}: Not an image file`, true);
+                    continue;
+                }
+                
+                // Check file size (max 10MB)
+                if (file.size > 10 * 1024 * 1024) {
+                    showToast(`Skipped ${file.name}: File too large (max 10MB)`, true);
+                    continue;
+                }
+                
+                // Create a FileReader to read the file
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const imageUrl = e.target.result;
+                    uploadedPhotoUrls.push(imageUrl);
+                    uploadedPhotoFiles.push(file);
+                    
+                    // Create thumbnail
+                    createThumbnail(imageUrl, file.name);
+                    
+                    // Save to localStorage
+                    savePhotosToStorage();
+                };
+                
+                reader.readAsDataURL(file);
+            }
+            
+            // Reset file input
+            photoUpload.value = '';
+        }
+        
+        function createThumbnail(imageUrl, fileName) {
+            const thumbnail = document.createElement('img');
+            thumbnail.className = 'photo-thumbnail';
+            thumbnail.src = imageUrl;
+            thumbnail.alt = fileName;
+            thumbnail.title = `Click to view: ${fileName}`;
+            
+            // Add click event to view full image
+            thumbnail.addEventListener('click', () => {
+                previewImage.src = imageUrl;
+                photoPreview.classList.add('active');
+            });
+            
+            uploadedPhotos.appendChild(thumbnail);
+        }
+        
+        function closePhotoPreview() {
+            photoPreview.classList.remove('active');
+        }
+        
+        function useUploadedPhotosInSlideshow() {
+            if (uploadedPhotoUrls.length === 0) {
+                showToast("Upload some photos first!", true);
+                return;
+            }
+            
+            // Clear existing slideshow
+            const slideshowContainer = document.querySelector('.slideshow-container');
+            const slideIndicators = document.querySelector('.slide-indicators');
+            
+            // Remove existing slides and indicators
+            slideshowContainer.innerHTML = '';
+            slideIndicators.innerHTML = '';
+            
+            // Create new slides with uploaded photos
+            for (let i = 0; i < Math.min(uploadedPhotoUrls.length, 6); i++) {
+                // Create slide
+                const slide = document.createElement('div');
+                slide.className = i === 0 ? 'slide active' : 'slide';
+                slide.style.backgroundImage = `url(${uploadedPhotoUrls[i]})`;
+                
+                // Create roast caption
+                const roastCaption = document.createElement('div');
+                roastCaption.className = 'slide-roast';
+                roastCaption.textContent = getRandomRoastCaption();
+                slide.appendChild(roastCaption);
+                
+                slideshowContainer.appendChild(slide);
+                
+                // Create indicator
+                const indicator = document.createElement('div');
+                indicator.className = i === 0 ? 'indicator active' : 'indicator';
+                indicator.dataset.slide = i;
+                indicator.addEventListener('click', () => {
+                    slideIndex = i;
+                    updateSlideshow();
+                });
+                slideIndicators.appendChild(indicator);
+            }
+            
+            // Update gallery with uploaded photos
+            updatePhotoGallery();
+            
+            showToast(`Slideshow updated with ${Math.min(uploadedPhotoUrls.length, 6)} of your photos! 📸`, true);
+            createFireworks(10);
+        }
+        
+        function getRandomRoastCaption() {
+            const captions = [
+                "Look at that beautiful smile! 😍",
+                "When Disha's actually ready on time (rare moment!) ⏰",
+                "That 'I just stole your hoodie' look 👚",
+                "Pure happiness captured in a photo! 💖",
+                "When the food arrives and all is right with the world 🍕",
+                "That 'just took the perfect selfie' confidence 📱",
+                "Birthday girl vibes only! 🎂",
+                "When someone compliments her outfit (which took 2 hours to pick) 👗"
+            ];
+            
+            return captions[Math.floor(Math.random() * captions.length)];
+        }
+        
+        function updatePhotoGallery() {
+            // Clear existing gallery
+            photoGallery.innerHTML = '';
+            
+            // Add uploaded photos to gallery
+            for (let i = 0; i < Math.min(uploadedPhotoUrls.length, 8); i++) {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                
+                const img = document.createElement('img');
+                img.src = uploadedPhotoUrls[i];
+                img.alt = `Disha's photo ${i + 1}`;
+                img.className = 'gallery-image';
+                
+                const caption = document.createElement('div');
+                caption.className = 'gallery-caption';
+                caption.textContent = getRandomGalleryCaption();
+                
+                galleryItem.appendChild(img);
+                galleryItem.appendChild(caption);
+                
+                // Add click event to view full image
+                galleryItem.addEventListener('click', () => {
+                    previewImage.src = uploadedPhotoUrls[i];
+                    photoPreview.classList.add('active');
+                });
+                
+                photoGallery.appendChild(galleryItem);
+            }
+        }
+        
+        function getRandomGalleryCaption() {
+            const captions = [
+                "Beautiful Disha moment 💕",
+                "When she's not taking selfies (rare!) 📸",
+                "That laugh that makes everything better 😂",
+                "Birthday queen in her element 👑",
+                "Natural beauty shining through ✨",
+                "When she finally shares the fries 🍟",
+                "My favorite person in the world 💖",
+                "Pure joy captured forever 🥰"
+            ];
+            
+            return captions[Math.floor(Math.random() * captions.length)];
+        }
+        
+        // Save photos to localStorage
+        function savePhotosToStorage() {
+            try {
+                // Convert files to base64 and store
+                const photosToSave = uploadedPhotoUrls.slice(0, 20); // Limit to 20 photos
+                localStorage.setItem('dishaBirthdayPhotos', JSON.stringify(photosToSave));
+            } catch (e) {
+                console.log("Could not save all photos to localStorage (might be too large)");
+                // Save only the first few photos if storage is limited
+                const limitedPhotos = uploadedPhotoUrls.slice(0, 5);
+                localStorage.setItem('dishaBirthdayPhotos', JSON.stringify(limitedPhotos));
+            }
+        }
+        
+        // Load saved photos from localStorage
+        function loadSavedPhotos() {
+            try {
+                const savedPhotos = localStorage.getItem('dishaBirthdayPhotos');
+                if (savedPhotos) {
+                    uploadedPhotoUrls = JSON.parse(savedPhotos);
+                    
+                    // Display thumbnails for saved photos
+                    if (uploadedPhotoUrls.length > 0) {
+                        uploadedPhotos.innerHTML = '';
+                        
+                        uploadedPhotoUrls.forEach((url, index) => {
+                            createThumbnail(url, `Saved photo ${index + 1}`);
+                        });
+                        
+                        showToast(`Loaded ${uploadedPhotoUrls.length} saved photos from previous visit!`, true);
+                    }
+                }
+            } catch (e) {
+                console.log("Error loading saved photos:", e);
+            }
+        }
+        
+        // Increase love meter with roast
+        function increaseLove() {
+            if (lovePercent < 500) {
+                lovePercent += Math.floor(Math.random() * 20) + 10;
+                const displayPercent = Math.min(lovePercent, 100);
+                loveFill.style.width = `${displayPercent}%`;
+                loveFill.textContent = lovePercent > 100 ? 'OVERFLOW!' : 'LOVE';
+                loveValue.textContent = `${lovePercent}%`;
+                
+                // Show roast message sometimes
+                if (lovePercent > 120 && document.getElementById('roastMessage').style.display === 'none') {
+                    document.getElementById('roastMessage').style.display = 'block';
+                }
+                
+                // Create fireworks when love increases
+                if (lovePercent % 100 === 0 || lovePercent > 100) {
+                    createFireworks(15);
+                    
+                    // Different messages for milestones
+                    if (lovePercent === 200) {
+                        showToast("200% love! That's like 2 Dishas worth of love!", true);
+                    } else if (lovePercent === 300) {
+                        showToast("300%! Okay now you're just showing off!", true);
+                    }
+                }
+                
+                // Overflow effect
+                if (lovePercent > 100) {
+                    loveFill.style.background = `linear-gradient(to right, #ff6b8b, #ff8e6b, #ff6b8b, #ff8e6b, #ff6b8b)`;
+                    loveFill.style.backgroundSize = '200% 100%';
+                    loveFill.style.animation = 'none';
+                    void loveFill.offsetWidth; // Trigger reflow
+                    loveFill.style.animation = 'loveOverflow 2s linear infinite';
+                }
+            } else {
+                increaseLoveBtn.disabled = true;
+                increaseLoveBtn.innerHTML = '<i class="fas fa-infinity"></i> Infinite Love!';
+                showToast("INFINITE LOVE! Even more than Disha loves taking selfies! 📸", true);
+            }
+        }
+        
+        // Start the slideshow
+        function startSlideshow() {
+            setInterval(() => {
+                // Move to next slide
+                slideIndex = (slideIndex + 1) % slides.length;
+                updateSlideshow();
+            }, 4000);
+        }
+        
+        function updateSlideshow() {
+            // Update slides
+            const allSlides = document.querySelectorAll('.slide');
+            allSlides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === slideIndex);
+            });
+            
+            // Update indicators
+            const allIndicators = document.querySelectorAll('.indicator');
+            allIndicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === slideIndex);
+            });
+        }
+        
+        // Mini-game functions
+        function startGame() {
+            if (gameStarted) return;
+            
+            gameStarted = true;
+            score = 0;
+            lives = 3;
+            obstacles = [];
+            
+            // Clear any existing obstacles
+            document.querySelectorAll('.obstacle').forEach(obs => obs.remove());
+            
+            // Update UI
+            scoreElement.textContent = score;
+            livesElement.textContent = lives;
+            startGameBtn.disabled = true;
+            startGameBtn.textContent = "Surviving...";
+            
+            // Start game loop
+            gameInterval = setInterval(updateGame, 50);
+            
+            // Start generating obstacles
+            obstacleInterval = setInterval(createObstacle, 1500);
+            
+            showToast("Game started! Dodge Disha's quirks! Good luck! 🎮", true);
+        }
+        
+        function createObstacle() {
+            if (!gameStarted) return;
+            
+            const obstacle = document.createElement('div');
+            obstacle.classList.add('obstacle');
+            obstacle.style.right = '-30px';
+            obstacle.style.bottom = '0';
+            
+            // Random height and color
+            const height = Math.random() * 60 + 20;
+            obstacle.style.height = `${height}px`;
+            
+            // Different colors for different "quirks"
+            const types = [
+                {color: 'linear-gradient(to bottom, #ff6b8b, #ff4757)', emoji: '📱'},
+                {color: 'linear-gradient(to bottom, #8a6bff, #6b5bff)', emoji: '👚'},
+                {color: 'linear-gradient(to bottom, #ff8e6b, #ff7b47)', emoji: '🍕'}
+            ];
+            
+            const type = types[Math.floor(Math.random() * types.length)];
+            obstacle.style.background = type.color;
+            
+            // Add emoji to obstacle
+            const emoji = document.createElement('div');
+            emoji.style.position = 'absolute';
+            emoji.style.top = '-25px';
+            emoji.style.left = '50%';
+            emoji.style.transform = 'translateX(-50%)';
+            emoji.style.fontSize = '1.2rem';
+            emoji.textContent = type.emoji;
+            obstacle.appendChild(emoji);
+            
+            gameArea.appendChild(obstacle);
+            obstacles.push({
+                element: obstacle,
+                passed: false
+            });
+        }
+        
+        function updateGame() {
+            if (!gameStarted) return;
+            
+            // Update score (survival time)
+            score += 0.05;
+            scoreElement.textContent = Math.floor(score);
+            
+            // Move obstacles
+            obstacles.forEach((obstacle, index) => {
+                const currentRight = parseFloat(obstacle.element.style.right);
+                const newRight = currentRight + 5;
+                obstacle.element.style.right = `${newRight}px`;
+                
+                // Check if obstacle passed
+                if (!obstacle.passed && newRight > 100) {
+                    obstacle.passed = true;
+                }
+                
+                // Remove obstacle if it's off screen
+                if (newRight > gameArea.offsetWidth) {
+                    obstacle.element.remove();
+                    obstacles.splice(index, 1);
+                }
+                
+                // Check for collision
+                if (checkCollision(character, obstacle.element)) {
+                    handleCollision();
+                    obstacle.element.remove();
+                    obstacles.splice(index, 1);
+                }
+            });
+            
+            // Game over check
+            if (lives <= 0) {
+                gameOver();
+            }
+        }
+        
+        function checkCollision(char, obstacle) {
+            const charRect = char.getBoundingClientRect();
+            const obsRect = obstacle.getBoundingClientRect();
+            const gameAreaRect = gameArea.getBoundingClientRect();
+            
+            // Adjust for game area position
+            const charLeft = charRect.left - gameAreaRect.left;
+            const charRight = charRect.right - gameAreaRect.left;
+            const charBottom = charRect.bottom - gameAreaRect.top;
+            
+            const obsLeft = obsRect.left - gameAreaRect.left;
+            const obsRight = obsRect.right - gameAreaRect.left;
+            const obsBottom = obsRect.bottom - gameAreaRect.top;
+            
+            // Simple collision detection
+            return (
+                charLeft < obsRight &&
+                charRight > obsLeft &&
+                charBottom > obsBottom
+            );
+        }
+        
+        function handleCollision() {
+            lives--;
+            livesElement.textContent = lives;
+            
+            // Visual feedback
+            gameArea.style.borderColor = '#ff4757';
+            setTimeout(() => {
+                gameArea.style.borderColor = 'var(--pastel-blue)';
+            }, 300);
+            
+            // Roast message on collision
+            const collisionRoasts = [
+                "Ouch! Disha stole your fries!",
+                "Oops! Too many selfies!",
+                "Watch out for the hoodie thief!",
+                "Another TikTok dance attack!"
+            ];
+            
+            showToast(collisionRoasts[Math.floor(Math.random() * collisionRoasts.length)]);
+        }
+        
+        function jumpCharacter() {
+            if (!gameStarted || isJumping) return;
+            
+            isJumping = true;
+            character.classList.add('jump');
+            
+            // Reset position after jump
+            setTimeout(() => {
+                character.classList.remove('jump');
+                isJumping = false;
+            }, 500);
+        }
+        
+        function gameOver() {
+            gameStarted = false;
+            clearInterval(gameInterval);
+            clearInterval(obstacleInterval);
+            
+            // Remove obstacles
+            obstacles.forEach(obs => obs.element.remove());
+            obstacles = [];
+            
+            // Update UI
+            startGameBtn.disabled = false;
+            startGameBtn.textContent = "Try Surviving Again";
+            
+            // Update high score
+            if (Math.floor(score) > highScore) {
+                highScore = Math.floor(score);
+                highScoreElement.textContent = highScore;
+                localStorage.setItem('dishaBirthdayHighScore', highScore);
+                showToast(`New High Score: ${highScore}s! You survived Disha's quirks! 🏆`, true);
+            }
+            
+            // Show game over message
+            const gameOverMsg = document.createElement('div');
+            gameOverMsg.style.position = 'absolute';
+            gameOverMsg.style.top = '50%';
+            gameOverMsg.style.left = '50%';
+            gameOverMsg.style.transform = 'translate(-50%, -50%)';
+            gameOverMsg.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+            gameOverMsg.style.padding = '30px';
+            gameOverMsg.style.borderRadius = 'var(--radius)';
+            gameOverMsg.style.zIndex = '10';
+            gameOverMsg.style.textAlign = 'center';
+            gameOverMsg.style.boxShadow = '0 0 30px rgba(255, 107, 139, 0.8)';
+            gameOverMsg.style.width = '80%';
+            gameOverMsg.style.maxWidth = '400px';
+            gameOverMsg.innerHTML = `
+                <h3 style="color: var(--roast);">Game Over!</h3>
+                <p>You survived <strong>${Math.floor(score)} seconds</strong> of Disha's quirks!</p>
+                <p>High Score: ${highScore}s</p>
+                <p class="roast-text" style="margin:15px 0;">That's like ${Math.floor(score/10)} selfie sessions!</p>
+                <button class="btn roast-btn" onclick="this.parentElement.remove(); startGame();" style="margin-top: 10px;">Try Again!</button>
+            `;
+            
+            gameArea.appendChild(gameOverMsg);
+        }
+        
+        // Gift box functions
+        function openGift() {
+            giftBox.classList.add('opened');
+            
+            // Show hidden message after a delay
+            setTimeout(() => {
+                hiddenMessage.classList.add('show');
+            }, 800);
+            
+            // Create celebration effect
+            createConfetti(50);
+            showToast("Aww, you're actually sweet under all those roasts! 💝", true);
+        }
+        
+        // Proposal functions
+        function handleYes() {
+            const response = document.getElementById('proposalResponse');
+            response.innerHTML = `
+                <div style="margin-top: 30px; padding: 30px; background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(46, 204, 113, 0.2)); border-radius: var(--radius); border: 2px solid var(--success);">
+                    <h3 style="color: var(--success);">💖 YES! I KNEW IT! 💖</h3>
+                    <p>You'll put up with my jokes, I'll put up with your selfies. It's a perfect match!</p>
+                    <p class="roast-text" style="margin-top:15px;">P.S. I still get to keep my fries though, right?</p>
+                </div>
+            `;
+            
+            // Celebration effects
+            createFireworks(100);
+            createConfetti(150);
+            
+            // Play happy sound if music is enabled
+            if (isMusicPlaying) {
+                const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-happy-crowd-laugh-464.mp3');
+                audio.volume = 0.5;
+                audio.play().catch(e => console.log("Audio play failed"));
+            }
+            
+            showToast("SHE SAID YES! Time to plan our future of mutual annoyance and love! 💑", true);
+        }
+        
+        function moveNoButton() {
+            // Move the button to a random position
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 100);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+            noBtn.style.zIndex = '1000';
+            
+            // Add a funny message
+            const messages = [
+                "Nice try betu!",
+                "You can't escape dikara!",
+                "I'm persistent!",
+                "Like Disha with Starbucks!",
+                "Try again disha!",
+                "Get back here betu!",
+                "Not today betu!",
+                "You know you want to!",
+                "Resistance is futile!",
+                "Just say yes already!"
+            ];
+            
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            noBtn.textContent = randomMsg;
+            
+            // Reset after a moment
+            setTimeout(() => {
+                noBtn.textContent = "No way! (Try again)";
+            }, 1000);
+        }
+        
+        // Start party function
+        function startParty() {
+            // Create lots of fireworks and confetti
+            createFireworks(150);
+            createConfetti(250);
+            
+            // Change background color temporarily
+            const originalBackground = document.body.style.background;
+            document.body.style.background = 'linear-gradient(135deg, #ff6b8b, #8a6bff, #6bc5ff, #6bff8e, #ff8e6b)';
+            document.body.style.backgroundSize = '400% 400%';
+            
+            // Animate the background
+            let pos = 0;
+            const animateBackground = setInterval(() => {
+                pos = (pos + 1) % 100;
+                document.body.style.backgroundPosition = `${pos}% ${pos}%`;
+            }, 50);
+            
+            // Add floating emojis
+            for (let i = 0; i < 30; i++) {
+                createFloatingEmoji();
+            }
+            
+            // Play party horn sound
+            const partySound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-party-horn-sound-2927.mp3');
+            partySound.volume = 0.7;
+            partySound.play().catch(e => console.log("Audio play failed"));
+            
+            // Show party message
+            const partyMsg = document.createElement('div');
+            partyMsg.style.position = 'fixed';
+            partyMsg.style.top = '50%';
+            partyMsg.style.left = '50%';
+            partyMsg.style.transform = 'translate(-50%, -50%)';
+            partyMsg.style.backgroundColor = 'rgba(255, 255, 255, 0.97)';
+            partyMsg.style.padding = '40px';
+            partyMsg.style.borderRadius = 'var(--radius)';
+            partyMsg.style.zIndex = '10000';
+            partyMsg.style.textAlign = 'center';
+            partyMsg.style.boxShadow = '0 0 60px rgba(255, 107, 139, 0.9)';
+            partyMsg.style.maxWidth = '90%';
+            partyMsg.style.width = '500px';
+            partyMsg.innerHTML = `
+                <h2 style="font-size: 3rem; color: #ff6b8b; margin-bottom: 20px;">🎉 PARTY TIME! 🎉</h2>
+                <div style="font-size: 5rem; margin: 20px 0;">🥳🎂🎁</div>
+                <p style="font-size: 1.5rem; margin: 20px 0;">Let's celebrate Disha's ${age}th birthday!</p>
+                <p class="roast-text" style="margin: 20px 0;">There will be cake, laughter, and probably 1000 selfies!</p>
+                <p>Happy Birthday my beautiful, hilarious, extra af girlfriend! 💖</p>
+                <button class="btn roast-btn pulse" onclick="this.parentElement.remove();" style="margin-top: 30px; font-size: 1.2rem; padding: 15px 30px;">Continue Celebration!</button>
+            `;
+            
+            document.body.appendChild(partyMsg);
+            
+            // Reset after 15 seconds
+            setTimeout(() => {
+                clearInterval(animateBackground);
+                document.body.style.background = originalBackground;
+                document.body.style.backgroundSize = 'auto';
+                document.body.style.backgroundPosition = '0% 0%';
+            }, 15000);
+            
+            showToast("PARTY MODE ACTIVATED! Let's get this celebration started! 🥳", true);
+        }
+        
+        // Create confetti animation
+        function createConfetti(count) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    
+                    // Random position
+                    const x = Math.random() * window.innerWidth;
+                    
+                    // Random color
+                    const colors = ['#ff6b8b', '#8a6bff', '#6bc5ff', '#ff8e6b', '#6bff8e', '#ffd166'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    // Random shape
+                    const shapes = ['circle', 'square', 'triangle'];
+                    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+                    
+                    confetti.style.left = `${x}px`;
+                    confetti.style.top = '-20px';
+                    confetti.style.backgroundColor = color;
+                    
+                    if (shape === 'circle') {
+                        confetti.style.borderRadius = '50%';
+                    } else if (shape === 'triangle') {
+                        confetti.style.width = '0';
+                        confetti.style.height = '0';
+                        confetti.style.backgroundColor = 'transparent';
+                        confetti.style.borderLeft = '8px solid transparent';
+                        confetti.style.borderRight = '8px solid transparent';
+                        confetti.style.borderBottom = `15px solid ${color}`;
+                    }
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Random animation
+                    const duration = Math.random() * 3 + 2;
+                    const horizontalMove = (Math.random() - 0.5) * 300;
+                    
+                    confetti.style.transition = `all ${duration}s cubic-bezier(0.1, 0.8, 0.3, 1)`;
+                    confetti.style.transform = `translate(${horizontalMove}px, ${window.innerHeight}px) rotate(${Math.random() * 720}deg)`;
+                    confetti.style.opacity = '0';
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, duration * 1000);
+                }, i * 30);
+            }
+        }
+        
+        // Create floating emojis for party
+        function createFloatingEmoji() {
+            const emojis = ['🎉', '🎂', '🎁', '🥳', '💖', '🎈', '✨', '🌟', '😍', '🥰'];
+            const emoji = document.createElement('div');
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.position = 'fixed';
+            emoji.style.fontSize = Math.random() * 30 + 20 + 'px';
+            emoji.style.left = Math.random() * window.innerWidth + 'px';
+            emoji.style.top = window.innerHeight + 'px';
+            emoji.style.zIndex = '998';
+            emoji.style.opacity = '0.8';
+            emoji.style.pointerEvents = 'none';
+            emoji.style.userSelect = 'none';
+            
+            document.body.appendChild(emoji);
+            
+            // Animate floating up
+            const duration = Math.random() * 10 + 10;
+            const horizontalMove = (Math.random() - 0.5) * 200;
+            
+            emoji.style.transition = `all ${duration}s linear`;
+            emoji.style.transform = `translate(${horizontalMove}px, -${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`;
+            emoji.style.opacity = '0';
+            
+            // Remove after animation
+            setTimeout(() => {
+                emoji.remove();
+            }, duration * 1000);
+        }
+        
+        // Toast notification function
+        function showToast(message, isRoast = false) {
+            // Remove existing toasts
+            document.querySelectorAll('.toast').forEach(toast => toast.remove());
+            
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            
+            // Style the toast
+            toast.style.position = 'fixed';
+            toast.style.top = '20px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.backgroundColor = isRoast ? 'rgba(255, 142, 107, 0.95)' : 'rgba(107, 197, 255, 0.95)';
+            toast.style.color = 'white';
+            toast.style.padding = '15px 25px';
+            toast.style.borderRadius = '50px';
+            toast.style.boxShadow = '0 5px 15px rgba(0,0,0,0.3)';
+            toast.style.zIndex = '10001';
+            toast.style.fontWeight = 'bold';
+            toast.style.textAlign = 'center';
+            toast.style.maxWidth = '90%';
+            toast.style.width = 'auto';
+            toast.style.whiteSpace = 'nowrap';
+            toast.style.overflow = 'hidden';
+            toast.style.textOverflow = 'ellipsis';
+            
+            if (isRoast) {
+                toast.style.border = '2px solid var(--roast)';
+            }
+            
+            document.body.appendChild(toast);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) translateY(-20px)';
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+        
+        // Initialize the page when loaded
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
